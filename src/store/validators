@@ -1,0 +1,19 @@
+import * as Yup from "yup";
+export const Loginschema = Yup.object({
+  email: Yup.string().required().email(),
+  password: Yup.string().required(),
+});
+export const dateSchema = Yup.object({
+  startDate: Yup.date().required("Start date is required"),
+  endDate: Yup.date()
+    .required("End date is required")
+    .min(Yup.ref("startDate"), "End date cannot be before start date"),
+});
+export const addNewUserSchema = Yup.object({
+  email: Yup.string().required().email(),
+  password: Yup.string().required(),
+  username: Yup.string().required(),
+  user_role: Yup.string()
+    .required("Role is required")
+    .notOneOf(["-1"], "Please select a valid role"),
+});
